@@ -16,7 +16,7 @@ class Conversation(Base):
     
     # Relationships
     user = relationship("User", back_populates="conversations")
-    massage = relationship("Massage", back_populates="conversations", cascade="all, delete-orphan")
+    massages = relationship("Massage", back_populates="conversations", cascade="all, delete-orphan")
 
 
 class Message(Base):
