@@ -8,13 +8,13 @@ from app.config import settings
 # Password hashing context
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Verify a password against a hash"""
-    return pwd_context.verify(plain_password, hashed_password)
-
 def get_password_hash(password: str) -> str:
-    """Hash a password"""
-    pwd_context.hash(password)
+    """Generate password hash."""
+    return pwd_context.hash(password)
+
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    """Verify a password against a hash."""
+    return pwd_context.verify(plain_password, hashed_password)
     
 def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
     """Create JWT access token"""
@@ -46,8 +46,9 @@ def decode_token(token: str) -> Optional[dict]:
     
     try:
         payload = jwt.decode(token=token, key=settings.SECRET_KEY, algorithms=settings.ALGORITHM)
+        return payload
     except JWTError:
-        None
+        return None
 
 def verify_token(token: str, token_type: str = "access") -> Optional[dict]:
     """Verify token and check its type"""

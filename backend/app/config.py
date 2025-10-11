@@ -4,6 +4,7 @@ Sử dụng Pydantic Settings để load từ environment variables.
 """
 
 from pydantic_settings import BaseSettings
+from pydantic import Field
 from typing import List
 from functools import lru_cache
 
@@ -25,7 +26,7 @@ class Settings(BaseSettings):
     
     # Security settings
     # IMPORTANT: Phải set SECRET_KEY trong .env file
-    SECRET_KEY: str
+    SECRET_KEY: str = Field(..., env="SECRET_KEY")
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
@@ -35,9 +36,8 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite:///./chatbot.db"
 
     # External API Keys
-    GEMINI_API_KEY: str # Require
-    SERPAPI_API_KEY: str = "" # Optional
-
+    GEMINI_API_KEY: str = Field(..., env="GEMINI_API_KEY")
+    SERPAPI_API_KEY: str = Field(..., env="SERPAPI_API_KEY")
     # Vector Database configuration
     VECTOR_DB_PATH: str = "./vector.db"
     EMBEDDING_MODEL: str = "keepitreal/vietnamese-sbert"

@@ -1,6 +1,12 @@
 import sys
 import os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
+# Add the backend directory to Python path
+backend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+sys.path.insert(0, backend_dir)
+
+# Change working directory to backend folder where .env is located
+os.chdir(backend_dir)
 
 from app.core import engine, Base, SessionLocal
 from app.models import User

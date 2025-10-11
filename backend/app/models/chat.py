@@ -16,7 +16,7 @@ class Conversation(Base):
     
     # Relationships
     user = relationship("User", back_populates="conversations")
-    massages = relationship("Massage", back_populates="conversations", cascade="all, delete-orphan")
+    messages = relationship("Message", back_populates="conversation", cascade="all, delete-orphan")
 
 
 class Message(Base):
@@ -27,7 +27,7 @@ class Message(Base):
     conversation_id = Column(Integer, ForeignKey("conversations.id"), nullable=False)
     role = Column(String, nullable=False)  # "user" or "assistant"
     content = Column(Text, nullable=False)
-    metadata = Column(JSON, nullable=True)  # Store additional info like routing, sources, etc.
+    message_metadata = Column(JSON, nullable=True)  # Store additional info like routing, sources, etc.
     created_at = Column(DateTime, default=datetime.utcnow)
     
     # Relationships
