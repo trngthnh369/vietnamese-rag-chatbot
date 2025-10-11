@@ -9,6 +9,7 @@ dependencies = [
     "bcrypt==4.1.2",
     "chromadb==0.4.22",
     "numpy==1.26.3",
+    "pandas==2.1.4",
     "passlib[bcrypt]==1.7.4",
     "pydantic==2.5.3",
     "pydantic-settings==2.1.0",

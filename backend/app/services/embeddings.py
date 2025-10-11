@@ -45,10 +45,10 @@ class EmbeddingService:
         """
         try: 
             if isinstance(texts, str):
-                text = [texts]
+                texts = [texts]
             
             embeddings = self.model.encode(
-                sentences=text,
+                sentences=texts,
                 batch_size=batch_size,
                 show_progress_bar=True,
                 normalize_embeddings=normalize

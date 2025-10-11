@@ -4,7 +4,6 @@ from typing import List, Dict, Any, Optional
 import logging
 from app.config import settings
 from app.services import get_embedding_service
-import numpy as np
 
 logger = logging.getLogger(__name__)
 
@@ -15,12 +14,18 @@ class VectorStore:
     def __init__(self):
         """Initialize ChromaDB client"""
         self.embedding_service = get_embedding_service()
+        # Configure ChromaDB with telemetry disabled
+        chroma_settings = ChromaSettings(
+            anonymized_telemetry=False,  # Disable telemetry
+            allow_reset=True,
+            is_persistent=True,
+            persist_directory=settings.VECTOR_DB_PATH
+        )
+        
+        # Initialize client
         self.client = chromadb.PersistentClient(
             path=settings.VECTOR_DB_PATH,
-            settings=ChromaSettings(
-                anonymized_telemetry=False,
-                allow_reset=True
-            )
+            settings=chroma_settings
         )
         self.collection_name = "products"
         self.collection = None
