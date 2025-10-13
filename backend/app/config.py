@@ -36,8 +36,8 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite:///./chatbot.db"
 
     # External API Keys
-    GEMINI_API_KEY: str = Field(..., env="GEMINI_API_KEY")
-    SERPAPI_API_KEY: str = Field(..., env="SERPAPI_API_KEY")
+    GEMINI_API_KEY: str = Field(..., env="GEMINI_API_KEY", description="Gemini API key for AI generation")
+    SERPAPI_API_KEY: str = Field(default="", env="SERPAPI_API_KEY", description="SerpAPI key for internet search (optional)")
     # Vector Database configuration
     VECTOR_DB_PATH: str = "./vector.db"
     EMBEDDING_MODEL: str = "keepitreal/vietnamese-sbert"
