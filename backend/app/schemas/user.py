@@ -50,3 +50,8 @@ class TokenData(BaseModel):
     """Schema for token data"""
     username: Optional[str] = None
     user_id: Optional[int] = None
+    
+
+class RefreshTokenRequest(BaseModel):
+    """Schema for refresh token request"""
+    refresh_token: str

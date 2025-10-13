@@ -46,7 +46,7 @@ def get_current_user(
             headers={"WWW-Authenticate": "Bearer"}
         )
     
-    # Get user from database        User.id == sub.
+    # Get user from database by username
     user = db.query(User).filter(User.username == username).first()
     
     if user is None:

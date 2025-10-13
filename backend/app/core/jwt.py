@@ -99,6 +99,7 @@ def decode_token(token: str) -> Optional[Dict[str, Any]]:
         logger.error(f"Unexpected error decoding token: {str(e)}")
         return None
 
+
 def get_token_data(token: str, token_type: str = "access") -> Optional[Dict[str, Any]]:
     """
     Helper function để lấy data từ token một cách an toàn.
@@ -194,31 +195,20 @@ def get_token_remaining_time(token: str) -> Optional[int]:
         >>> remaining = get_token_remaining_time(token)
         >>> print(f"Token expires in {remaining} seconds")
     """
-    try:
-        payload = decode_token(token)
-        
-        if not payload:
-            return None
-        
-        exp = payload.get("exp")
-        if not exp:
-            return None
-        
-        current_time = datetime.utcnow().timestamp()
-        remaining = int(exp - current_time)
-        
-        # Nếu đã hết hạn, trả về 0
-        return max(0, remaining)
-        
-    except JWTError as e:
-        # Token invalid, expired, hoặc signature không đúng
-        logger.warning(f"Failed to decode token: {str(e)}")
+    payload = decode_token(token)
+    
+    if not payload:
         return None
     
-    except Exception as e:
-        # Các lỗi khác
-        logger.error(f"Unexpected error decoding token: {str(e)}")
+    exp = payload.get("exp")
+    if not exp:
         return None
+    
+    current_time = datetime.utcnow().timestamp()
+    remaining = int(exp - current_time)
+    
+    # Nếu đã hết hạn, trả về 0
+    return max(0, remaining)
 
 
 def verify_token(token: str, token_type: str = "access") -> Optional[Dict[str, Any]]:
@@ -234,31 +224,25 @@ def verify_token(token: str, token_type: str = "access") -> Optional[Dict[str, A
         
     Example:
         >>> access_token = create_access_token({"sub": "john"})
-        >>> payload = verify_token(access_token, "access")  # ✅ OK
-        >>> payload = verify_token(access_token, "refresh")  # ❌ None (wrong type)
+        >>> payload = verify_token(access_token, "access")  # OK
+        >>> payload = verify_token(access_token, "refresh")  # None (wrong type)
     """
-    try:
-        # Decode token trước
-        payload = decode_token(token)
-        
-        if payload is None:
-            logger.warning("Token verification failed: invalid token")
-            return None
-        
-        # Kiểm tra token type
-        if payload.get("type") != token_type:
-            logger.warning(
-                f"Token type mismatch: expected '{token_type}', got '{payload.get('type')}'"
-            )
-            return None
-        
-        logger.debug(f"Token verified successfully: type={token_type}, user={payload.get('sub')}")
-        return payload
-        
-    except Exception as e:
-        # Các lỗi khác
-        logger.error(f"Unexpected error decoding token: {str(e)}")
+    # Decode token trước
+    payload = decode_token(token)
+    
+    if payload is None:
+        logger.warning("Token verification failed: invalid token")
         return None
+    
+    # Kiểm tra token type
+    if payload.get("type") != token_type:
+        logger.warning(
+            f"Token type mismatch: expected '{token_type}', got '{payload.get('type')}'"
+        )
+        return None
+    
+    logger.debug(f"Token verified successfully: type={token_type}, user={payload.get('sub')}")
+    return payload
 
 
 def create_refresh_token(data: Dict[str, Any]) -> str:
