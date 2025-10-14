@@ -17,8 +17,8 @@ class Settings(BaseSettings):
     # Application basic settings
     APP_NAME: str = "Vietnamese RAG Chatbot"
     APP_VERSION: str = "1.0.0"
-    DEBUG: bool = False
-    ENVIRONMENT: str = "production"
+    DEBUG: bool = True
+    ENVIRONMENT: str = "development"
 
     # Server configuration
     HOST: str = "0.0.0.0"
@@ -61,8 +61,13 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
     LOG_FILE: str = "logs/app.log"
     
-    # Rate Limiting
+    # Rate Limiting (nới lỏng hơn trong development)
     RATE_LIMIT_PER_MINUTE: int = 60
+    
+    # Development helpers
+    ENABLE_SWAGGER_UI: bool = True  # Bật Swagger UI
+    ENABLE_REDOC: bool = True  # Bật ReDoc
+    ENABLE_DOCS: bool = True  # Bật API documentation
     
     # LangGraph Agent configuration
     MAX_ITERATIONS: int = 3  # Maximum retry iterations cho agent

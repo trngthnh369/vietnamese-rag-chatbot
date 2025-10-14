@@ -224,7 +224,10 @@ def chat(
     
     db.commit()
     
-    logger.info(f"Chat processed for user {current_user.username}, conversation {conversation.id}")
+    if settings.DEBUG or settings.ENVIRONMENT == "development":
+        logger.debug(f"Chat processed - User: {current_user.username}, Conv: {conversation.id}, Query length: {len(chat_request.message)}, Response length: {len(result['response'])}")
+    else:
+        logger.info(f"Chat processed for user {current_user.username}, conversation {conversation.id}")
     
     return {
         "message": result["response"],

@@ -5,12 +5,13 @@ from typing import Generator
 from app.config import settings
 
 
-# Create database engine
+# Create database engine với cấu hình phù hợp cho development
 engine = create_engine(
     url=settings.DATABASE_URL,
     connect_args={"check_same_thread": False} if "sqlite" in settings.DATABASE_URL else {},
     pool_pre_ping=True,
-    echo=settings.DEBUG
+    # Echo SQL queries trong development mode
+    echo=settings.DEBUG or settings.ENVIRONMENT == "development"
 )
 
 # Create session factory

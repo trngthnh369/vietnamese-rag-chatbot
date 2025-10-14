@@ -65,7 +65,10 @@ def register(user_data: UserCreate, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(new_user)
     
-    logger.info(f"New user registered: {new_user.username}")
+    if settings.DEBUG or settings.ENVIRONMENT == "development":
+        logger.debug(f"New user registered: {new_user.username} (ID: {new_user.id}, Email: {new_user.email})")
+    else:
+        logger.info(f"New user registered: {new_user.username}")
     
     return new_user
 
