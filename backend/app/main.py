@@ -125,8 +125,8 @@ async def general_exception_handler(request: Request, exc: Exception):
     
 
 # Include router
-@app.include_router(auth.router, prefix="/api/v1/auth", tags=["Authentication"])
-@app.include_router(chat.router, prefix="/api/v1/chat", tags=["Chat"])
+app.include_router(auth.router, prefix="/api/v1/auth", tags=["Authentication"])
+app.include_router(chat.router, prefix="/api/v1/chat", tags=["Chat"])
 
 
 # Root endpoint
