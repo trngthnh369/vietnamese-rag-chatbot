@@ -2,7 +2,8 @@ from .database import (
     Base, 
     engine, 
     SessionLocal, 
-    get_db
+    get_db,
+    init_db
 )
 from .security import (
     get_password_hash,
