@@ -1,29 +1,27 @@
-export interface Message {
+export interface User {
     id: number;
-    conversation_id: number;
-    role: 'user' | 'assistant';
-    content: string;
-    metadata?: Record<string, any>;
+    email: string;
+    username: string;
+    full_name?: string;
+    is_active: boolean;
+    is_superuser: boolean;
     created_at: string;
   }
   
-  export interface Conversation {
-    id: number;
-    user_id: number;
-    title: string;
-    created_at: string;
-    updated_at: string;
-    messages: Message[];
+  export interface LoginRequest {
+    username: string;
+    password: string;
   }
   
-  export interface ChatRequest {
-    message: string;
-    conversation_id?: number;
-    stream?: boolean;
+  export interface RegisterRequest {
+    email: string;
+    username: string;
+    password: string;
+    full_name?: string;
   }
   
-  export interface ChatResponse {
-    message: string;
-    conversation_id: number;
-    metadata?: Record<string, any>;
+  export interface TokenResponse {
+    access_token: string;
+    refresh_token: string;
+    token_type: string;
   }
