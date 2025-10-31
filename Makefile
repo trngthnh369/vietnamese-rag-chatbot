@@ -88,6 +88,9 @@ build-vector-db:
 test:
 	docker exec -it rag-chatbot-backend-dev pytest tests/ -v
 
+test-watch:
+	docker exec -it rag-chatbot-backend-dev pytest tests/ -v --watch
+
 # Health check
 health:
 	@echo "Checking backend health..."
@@ -95,3 +98,37 @@ health:
 	@echo ""
 	@echo "Checking frontend health..."
 	@curl -s http://localhost:3000 > /dev/null && echo "Frontend: OK" || echo "Frontend: Not responding"
+
+# Development helpers
+backend-restart:
+	docker restart rag-chatbot-backend-dev
+
+frontend-restart:
+	docker restart rag-chatbot-frontend-dev
+
+# Install dependencies
+backend-install:
+	docker exec -it rag-chatbot-backend-dev pip install -r requirements.txt
+
+frontend-install:
+	docker exec -it rag-chatbot-frontend-dev npm install
+
+# View real-time logs
+logs-backend:
+	docker logs -f --tail=100 rag-chatbot-backend-dev
+
+logs-frontend:
+	docker logs -f --tail=100 rag-chatbot-frontend-dev
+
+# Reset everything (careful!)
+reset:
+	@echo "⚠️  This will remove all data including vector database!"
+	@read -p "Are you sure? [y/N] " -n 1 -r; \
+	echo; \
+	if [[ $$REPLY =~ ^[Yy]$$ ]]; then \
+		make down; \
+		docker volume rm vietnamese-rag-chatbot_backend-vector-db || true; \
+		docker volume rm vietnamese-rag-chatbot_backend-db || true; \
+		docker volume rm vietnamese-rag-chatbot_frontend-next || true; \
+		make dev; \
+	fi

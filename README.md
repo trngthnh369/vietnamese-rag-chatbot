@@ -113,17 +113,50 @@ cd frontend
 npm run dev
 ```
 
+#### Development với Docker (Khuyến nghị)
+
+```bash
+# Khởi động development environment
+make dev
+# hoặc
+docker-compose up --build
+
+# Xem logs real-time
+make logs-dev
+# hoặc chỉ backend
+make logs-backend
+# hoặc chỉ frontend
+make logs-frontend
+
+# Restart services khi cần
+make backend-restart
+make frontend-restart
+
+# Dừng services
+make down
+
+# Xóa tất cả và bắt đầu lại (cẩn thận!)
+make reset
+```
+
+**Lưu ý Development:**
+- Hot-reload được bật cho cả backend và frontend
+- Code changes sẽ tự động reflect mà không cần rebuild
+- Logs được output trực tiếp ra console
+- Vector database và SQLite database được persist qua container restarts
+- Port 8000 (Backend API), Port 3000 (Frontend) được expose
+
 #### Production với Docker
 
 ```bash
 # Build và chạy tất cả services
-docker-compose up -d
+docker-compose -f docker-compose.prod.yml up -d
 
 # Xem logs
-docker-compose logs -f
+docker-compose -f docker-compose.prod.yml logs -f
 
 # Dừng services
-docker-compose down
+docker-compose -f docker-compose.prod.yml down
 ```
 
 ## 🔧 Cấu hình
@@ -286,8 +319,8 @@ Mọi đóng góp đều được chào đón! Vui lòng tạo issue hoặc pull
 
 ## 📧 Liên hệ
 
-- Email: support@example.com
-- GitHub: [your-github]
+- Email: truongthinhnguyen30303@gmail.com
+- GitHub: [github.com/trngthnh369]
 
 ## 🙏 Credits
 

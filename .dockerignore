@@ -7,12 +7,10 @@
 .github
 .gitlab-ci.yml
 
-# Documentation
-*.md
-docs/
+# Documentation (keep for development)
+# docs/
 
-# Environment files
-.env
+# Environment files - BE CAREFUL: .env should be handled properly
 .env.local
 .env.*.local
 
@@ -29,6 +27,7 @@ build/
 .pytest_cache/
 .coverage
 htmlcov/
+*.log
 
 # Virtual environments
 venv/
@@ -47,10 +46,6 @@ yarn-error.log*
 .next/
 out/
 
-# Logs
-logs/
-*.log
-
 # IDE
 .vscode/
 .idea/
@@ -62,14 +57,19 @@ logs/
 .DS_Store
 Thumbs.db
 
-# Database
-*.db
-*.db-journal
+# Database - keep in development
+# *.db
+# *.db-journal
 
-# Vector DB
-vector_db/
+# Vector DB - keep in development for persistence
+# vector_db/
 
 # Misc
 *.bak
 *.tmp
 .cache/
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore

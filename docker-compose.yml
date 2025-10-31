@@ -5,7 +5,7 @@ services:
   backend:
     build:
       context: ./backend
-      dockerfile: Dockerfile.dev
+      dockerfile: Dockerfile
     container_name: rag-chatbot-backend-dev
     ports:
       - "8000:8000"
@@ -24,10 +24,13 @@ services:
       # Mount source code for hot-reload
       - ./backend/app:/app/app:rw
       - ./backend/data:/app/data:rw
-      - ./backend/vector_db:/app/vector_db:rw
       - ./backend/logs:/app/logs:rw
-      # Preserve node_modules and venv
-      - backend-venv:/app/.venv
+      - ./backend/scripts:/app/scripts:rw
+      # Persistent volumes
+      - backend-vector-db:/app/vector_db
+      - backend-db:/app
+      # Prevent overwriting
+      - /app/.venv
     networks:
       - chatbot-network
     command: >
@@ -55,33 +58,55 @@ services:
   frontend:
     build:
       context: ./frontend
-      dockerfile: Dockerfile.dev
+      dockerfile: Dockerfile
     container_name: rag-chatbot-frontend-dev
     ports:
       - "3000:3000"
     environment:
       - NEXT_PUBLIC_API_URL=http://localhost:8000
       - NODE_ENV=development
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
     volumes:
       # Mount source code for hot-reload
       - ./frontend/src:/app/src:rw
       - ./frontend/public:/app/public:rw
-      - ./frontend/.next:/app/.next:rw
-      # Preserve node_modules
-      - frontend-node-modules:/app/node_modules
+      - ./frontend/next.config.js:/app/next.config.js:rw
+      - ./frontend/tailwind.config.js:/app/tailwind.config.js:rw
+      - ./frontend/tsconfig.json:/app/tsconfig.json:rw
+      - ./frontend/postcss.config.js:/app/postcss.config.js:rw
+      # Persistent volumes
+      - frontend-next:/app/.next
+      # Prevent overwriting
+      - /app/node_modules
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     networks:
       - chatbot-network
-    command: npm run dev
+    command: npm run dev -- -H 0.0.0.0
     restart: unless-stopped
     stdin_open: true
     tty: true
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "require('http').get('http://localhost:3000', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
 
 volumes:
-  backend-venv:
+  backend-vector-db:
     driver: local
-  frontend-node-modules:
+  backend-db:
+    driver: local
+  frontend-next:
     driver: local
 
 networks:
