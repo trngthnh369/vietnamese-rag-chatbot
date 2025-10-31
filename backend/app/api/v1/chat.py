@@ -214,16 +214,18 @@ def chat(
         conversation_id=conversation.id,
         role="assistant",
         content=result["response"],
-        metadata=result["metadata"]
+        message_metadata=result["metadata"]
     )
     db.add(assistant_message)
-    
-    # Update conversation timestamp
-    db.query(Conversation).filter(Conversation.id == conversation.id).update(
-        {"updated_at": assistant_message.created_at}
-    )
-    
     db.commit()
+    db.refresh(assistant_message)
+    
+    # Update conversation timestamp explicitly
+    from datetime import datetime
+    conversation.updated_at = datetime.utcnow()
+    db.add(conversation)
+    db.commit()
+    db.refresh(conversation)
     
     if settings.DEBUG or settings.ENVIRONMENT == "development":
         logger.debug(f"Chat processed - User: {current_user.username}, Conv: {conversation.id}, Query length: {len(chat_request.message)}, Response length: {len(result['response'])}")

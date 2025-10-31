@@ -18,7 +18,7 @@ class MessageResponse(MessageBase):
     """Schema for message response"""
     id: int
     conversation_id: int
-    metadata: Optional[Dict[str, Any]] = None
+    message_metadata: Optional[Dict[str, Any]] = None
     created_at: datetime
     
     class Config:

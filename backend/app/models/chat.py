@@ -27,9 +27,8 @@ class Message(Base):
     conversation_id = Column(Integer, ForeignKey("conversations.id"), nullable=False)
     role = Column(String, nullable=False)  # "user" or "assistant"
     content = Column(Text, nullable=False)
-    message_metadata = Column(JSON, nullable=True)  # Store additional info like routing, sources, etc.
+    message_metadata = Column(JSON, nullable=True)  # Use message_metadata to avoid SQLAlchemy's metadata
     created_at = Column(DateTime, default=datetime.utcnow)
     
     # Relationships
     conversation = relationship("Conversation", back_populates="messages")
-
